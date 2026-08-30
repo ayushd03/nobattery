@@ -42,7 +42,7 @@ jobs:
             cp target/release/nobattery dist/${{ matrix.artifact }}
             chmod +x dist/${{ matrix.artifact }}
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: dist/${{ matrix.artifact }}
@@ -60,7 +60,7 @@ jobs:
       - name: Assemble release
         working-directory: apps/android
         run: ./gradlew assembleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nobattery-android
           path: apps/android/app/build/outputs/apk/release/*.apk
