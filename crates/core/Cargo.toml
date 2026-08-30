@@ -1,0 +1,21 @@
+[package]
+name = "nobattery-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Shared trigger, config, and alarm-tone contract for NoBattery"
+publish = false
+
+[[bin]]
+name = "render-tones"
+path = "src/bin/render_tones.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

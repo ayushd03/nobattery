@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- 32px tray glyph, inset so the mask keeps the battery in the safe zone. -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M12,18h22v12H12zM14,20h18v8H14z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M34,21h3v6h-3z" />
+    <path
+        android:fillColor="#000000"
+        android:fillAlpha="0.86"
+        android:pathData="M15,21h10v6H15z" />
+</vector>

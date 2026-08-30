@@ -1,0 +1,354 @@
+{
+  "cases": [
+    {
+      "name": "startup_already_below_fires_once",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 12,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "eval": {
+            "percent": 12,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        },
+        {
+          "eval": {
+            "percent": 10,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        }
+      ]
+    },
+    {
+      "name": "startup_above_threshold_is_silent",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 50,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        }
+      ]
+    },
+    {
+      "name": "equal_to_threshold_counts_as_below",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 20,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        }
+      ]
+    },
+    {
+      "name": "zero_percent_fires",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 0,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        }
+      ]
+    },
+    {
+      "name": "hysteresis_ignores_bounce_around_threshold",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 19,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "eval": {
+            "percent": 21,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        },
+        {
+          "eval": {
+            "percent": 19,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        },
+        {
+          "eval": {
+            "percent": 23,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "Recovered"
+        },
+        {
+          "eval": {
+            "percent": 19,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        }
+      ]
+    },
+    {
+      "name": "ac_plugin_recovers_mid_alert",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 10,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "eval": {
+            "percent": 10,
+            "on_battery": false,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "Recovered"
+        }
+      ]
+    },
+    {
+      "name": "charging_recovers_when_ignore_enabled",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 8,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "eval": {
+            "percent": 8,
+            "on_battery": false,
+            "is_charging": true,
+            "present": true
+          },
+          "expect": "Recovered"
+        }
+      ]
+    },
+    {
+      "name": "charging_still_alerts_when_ignore_disabled",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": false
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 8,
+            "on_battery": false,
+            "is_charging": true,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        }
+      ]
+    },
+    {
+      "name": "no_battery_never_alerts",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 0,
+            "on_battery": false,
+            "is_charging": false,
+            "present": false
+          },
+          "expect": "None"
+        },
+        {
+          "eval": {
+            "percent": 0,
+            "on_battery": false,
+            "is_charging": false,
+            "present": false
+          },
+          "expect": "None"
+        }
+      ]
+    },
+    {
+      "name": "no_battery_unlatches",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 5,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "eval": {
+            "percent": 0,
+            "on_battery": false,
+            "is_charging": false,
+            "present": false
+          },
+          "expect": "Recovered"
+        }
+      ]
+    },
+    {
+      "name": "lowering_threshold_can_recover",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 15,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        },
+        {
+          "set_config": {
+            "threshold_percent": 5,
+            "hysteresis_percent": 3,
+            "ignore_when_charging": true
+          }
+        },
+        {
+          "eval": {
+            "percent": 15,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "Recovered"
+        }
+      ]
+    },
+    {
+      "name": "raising_threshold_can_fire",
+      "config": {
+        "threshold_percent": 20,
+        "hysteresis_percent": 3,
+        "ignore_when_charging": true
+      },
+      "steps": [
+        {
+          "eval": {
+            "percent": 25,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "None"
+        },
+        {
+          "set_config": {
+            "threshold_percent": 30,
+            "hysteresis_percent": 3,
+            "ignore_when_charging": true
+          }
+        },
+        {
+          "eval": {
+            "percent": 25,
+            "on_battery": true,
+            "is_charging": false,
+            "present": true
+          },
+          "expect": "CrossedBelow"
+        }
+      ]
+    }
+  ]
+}

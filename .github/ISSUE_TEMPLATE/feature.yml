@@ -1,0 +1,30 @@
+name: Feature request
+description: A new capability that fits the event-driven, native-app scope
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposal
+      description: Keep it native and event-driven. Polling, Electron, and silent-audio keep-alive are out of scope.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - All
+        - Desktop
+        - Android
+        - iPhone
+    validations:
+      required: true

@@ -1,52 +1,12 @@
-[package]
-name = "nobattery"
+[workspace]
+resolver = "2"
+members = ["crates/core", "apps/desktop"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2021"
-description = "Event-driven low-battery screen flash and optional sound"
+rust-version = "1.82"
 license = "MIT"
-readme = "README.md"
 authors = ["Ayush Dangwal <ayushd03@gmail.com>"]
 repository = "https://github.com/ayushd03/nobattery"
 homepage = "https://github.com/ayushd03/nobattery"
-keywords = ["battery", "tray", "desktop", "alert", "power"]
-categories = ["gui", "os"]
-
-[dependencies]
-dirs = "6"
-raw-window-handle = "0.6"
-serde = { version = "1", features = ["derive"] }
-softbuffer = "0.4"
-toml = "0.8"
-tray-icon = "0.21"
-winit = "0.30"
-
-[target.'cfg(target_os = "macos")'.dependencies]
-core-foundation = "0.10"
-core-foundation-sys = "0.8"
-objc2 = "0.6"
-objc2-app-kit = { version = "0.3", features = [
-    "NSButton",
-    "NSMenu",
-    "NSMenuItem",
-    "NSSound",
-    "NSStatusBarButton",
-    "NSStatusItem",
-    "NSView",
-] }
-objc2-foundation = { version = "0.3", features = ["NSString", "NSData"] }
-
-[target.'cfg(target_os = "windows")'.dependencies]
-raw-window-handle = "0.6"
-windows = { version = "0.61", features = [
-    "Win32_Foundation",
-    "Win32_System_LibraryLoader",
-    "Win32_System_Power",
-    "Win32_System_Registry",
-    "Win32_UI_WindowsAndMessaging",
-] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-futures-lite = "2"
-gtk = "0.18"
-pollster = "0.4"
-zbus = { version = "5", default-features = false, features = ["async-io"] }

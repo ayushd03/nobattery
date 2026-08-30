@@ -1,0 +1,12 @@
+<resources>
+    <color name="veil">#6BC4C4C4</color>
+    <color name="background">#FAFAFA</color>
+    <color name="text">#222222</color>
+    <color name="text_secondary">#666666</color>
+    <color name="fill_track">#DDDDDD</color>
+    <color name="ic_launcher_background">#EDEDED</color>
+    <color name="alert_percent">#D9000000</color>
+    <color name="alert_plug_in">#B3000000</color>
+    <color name="alert_dismiss_bg">#CC000000</color>
+    <color name="alert_dismiss_text">#FFFFFF</color>
+</resources>

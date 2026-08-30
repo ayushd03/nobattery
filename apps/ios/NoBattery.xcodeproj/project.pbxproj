@@ -1,0 +1,623 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000000000000000000001 /* TriggerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* TriggerEngine.swift */; };
+		B00000000000000000000002 /* Sounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* Sounds.swift */; };
+		B00000000000000000000003 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* AppConfig.swift */; };
+		B00000000000000000000004 /* BatteryReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000004 /* BatteryReader.swift */; };
+		B00000000000000000000005 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000005 /* Intents.swift */; };
+		B00000000000000000000006 /* NoBatteryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000006 /* NoBatteryApp.swift */; };
+		B00000000000000000000007 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000007 /* AppModel.swift */; };
+		B00000000000000000000008 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000008 /* SettingsView.swift */; };
+		B00000000000000000000009 /* AlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000009 /* AlertView.swift */; };
+		B00000000000000000000010 /* AlarmPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000010 /* AlarmPlayer.swift */; };
+		B00000000000000000000011 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000011 /* OnboardingView.swift */; };
+		B00000000000000000000012 /* AppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* AppIntents.swift */; };
+		B00000000000000000000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000019 /* Assets.xcassets */; };
+		B00000000000000000000014 /* siren.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000020 /* siren.wav */; };
+		B00000000000000000000015 /* two-tone.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000021 /* two-tone.wav */; };
+		B00000000000000000000016 /* klaxon.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000022 /* klaxon.wav */; };
+		B00000000000000000000017 /* whoop.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000023 /* whoop.wav */; };
+		B00000000000000000000018 /* pulse.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000024 /* pulse.wav */; };
+		B00000000000000000000019 /* horn.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000025 /* horn.wav */; };
+		B00000000000000000000030 /* beacon.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000026 /* beacon.wav */; };
+		B00000000000000000000031 /* sweep.wav in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000027 /* sweep.wav */; };
+		B00000000000000000000032 /* TriggerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* TriggerEngine.swift */; };
+		B00000000000000000000033 /* Sounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* Sounds.swift */; };
+		B00000000000000000000034 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* AppConfig.swift */; };
+		B00000000000000000000035 /* BatteryReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000004 /* BatteryReader.swift */; };
+		B00000000000000000000036 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000005 /* Intents.swift */; };
+		B00000000000000000000037 /* NoBatteryWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* NoBatteryWidgets.swift */; };
+		B00000000000000000000038 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000019 /* Assets.xcassets */; };
+		B00000000000000000000039 /* NoBatteryWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F00000000000000000000029 /* NoBatteryWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B00000000000000000000040 /* TriggerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* TriggerEngine.swift */; };
+		B00000000000000000000041 /* TriggerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000017 /* TriggerEngineTests.swift */; };
+		B00000000000000000000042 /* trigger-cases.json in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000018 /* trigger-cases.json */; };
+		B00000000000000000000043 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000031 /* PrivacyInfo.xcprivacy */; };
+		B00000000000000000000044 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000031 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		I00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = P00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T00000000000000000000002;
+			remoteInfo = NoBatteryWidgets;
+		};
+		I00000000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = P00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T00000000000000000000001;
+			remoteInfo = NoBattery;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E00000000000000000000004 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B00000000000000000000039 /* NoBatteryWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F00000000000000000000001 /* TriggerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerEngine.swift; sourceTree = "<group>"; };
+		F00000000000000000000002 /* Sounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sounds.swift; sourceTree = "<group>"; };
+		F00000000000000000000003 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		F00000000000000000000004 /* BatteryReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryReader.swift; sourceTree = "<group>"; };
+		F00000000000000000000005 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		F00000000000000000000006 /* NoBatteryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoBatteryApp.swift; sourceTree = "<group>"; };
+		F00000000000000000000007 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F00000000000000000000008 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F00000000000000000000009 /* AlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertView.swift; sourceTree = "<group>"; };
+		F00000000000000000000010 /* AlarmPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmPlayer.swift; sourceTree = "<group>"; };
+		F00000000000000000000011 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F00000000000000000000012 /* AppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntents.swift; sourceTree = "<group>"; };
+		F00000000000000000000013 /* NoBattery.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NoBattery.entitlements; sourceTree = "<group>"; };
+		F00000000000000000000014 /* NoBatteryWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoBatteryWidgets.swift; sourceTree = "<group>"; };
+		F00000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000000000000000000016 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		F00000000000000000000017 /* TriggerEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerEngineTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000018 /* trigger-cases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "trigger-cases.json"; path = ../../../testdata/trigger-cases.json; sourceTree = "<group>"; };
+		F00000000000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00000000000000000000020 /* siren.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = siren.wav; path = ../../assets/alarms/siren.wav; sourceTree = "<group>"; };
+		F00000000000000000000021 /* two-tone.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = "two-tone.wav"; path = "../../assets/alarms/two-tone.wav"; sourceTree = "<group>"; };
+		F00000000000000000000022 /* klaxon.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = klaxon.wav; path = ../../assets/alarms/klaxon.wav; sourceTree = "<group>"; };
+		F00000000000000000000023 /* whoop.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = whoop.wav; path = ../../assets/alarms/whoop.wav; sourceTree = "<group>"; };
+		F00000000000000000000024 /* pulse.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pulse.wav; path = ../../assets/alarms/pulse.wav; sourceTree = "<group>"; };
+		F00000000000000000000025 /* horn.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = horn.wav; path = ../../assets/alarms/horn.wav; sourceTree = "<group>"; };
+		F00000000000000000000026 /* beacon.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = beacon.wav; path = ../../assets/alarms/beacon.wav; sourceTree = "<group>"; };
+		F00000000000000000000027 /* sweep.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = sweep.wav; path = ../../assets/alarms/sweep.wav; sourceTree = "<group>"; };
+		F00000000000000000000028 /* NoBattery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoBattery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000029 /* NoBatteryWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NoBatteryWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000030 /* NoBatteryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NoBatteryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000031 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E00000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G00000000000000000000002 /* Shared */,
+				G00000000000000000000003 /* NoBattery */,
+				G00000000000000000000004 /* Widgets */,
+				G00000000000000000000005 /* NoBatteryTests */,
+				G00000000000000000000006 /* Alarms */,
+				F00000000000000000000019 /* Assets.xcassets */,
+				F00000000000000000000031 /* PrivacyInfo.xcprivacy */,
+				G00000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00000000000000000000002 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000001 /* TriggerEngine.swift */,
+				F00000000000000000000002 /* Sounds.swift */,
+				F00000000000000000000003 /* AppConfig.swift */,
+				F00000000000000000000004 /* BatteryReader.swift */,
+				F00000000000000000000005 /* Intents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000003 /* NoBattery */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000006 /* NoBatteryApp.swift */,
+				F00000000000000000000007 /* AppModel.swift */,
+				F00000000000000000000008 /* SettingsView.swift */,
+				F00000000000000000000009 /* AlertView.swift */,
+				F00000000000000000000010 /* AlarmPlayer.swift */,
+				F00000000000000000000011 /* OnboardingView.swift */,
+				F00000000000000000000012 /* AppIntents.swift */,
+				F00000000000000000000013 /* NoBattery.entitlements */,
+			);
+			path = NoBattery;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000004 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000014 /* NoBatteryWidgets.swift */,
+				F00000000000000000000015 /* Info.plist */,
+				F00000000000000000000016 /* Widgets.entitlements */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000005 /* NoBatteryTests */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000017 /* TriggerEngineTests.swift */,
+				F00000000000000000000018 /* trigger-cases.json */,
+			);
+			path = NoBatteryTests;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000006 /* Alarms */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000020 /* siren.wav */,
+				F00000000000000000000021 /* two-tone.wav */,
+				F00000000000000000000022 /* klaxon.wav */,
+				F00000000000000000000023 /* whoop.wav */,
+				F00000000000000000000024 /* pulse.wav */,
+				F00000000000000000000025 /* horn.wav */,
+				F00000000000000000000026 /* beacon.wav */,
+				F00000000000000000000027 /* sweep.wav */,
+			);
+			name = Alarms;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000028 /* NoBattery.app */,
+				F00000000000000000000029 /* NoBatteryWidgets.appex */,
+				F00000000000000000000030 /* NoBatteryTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T00000000000000000000001 /* NoBattery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L00000000000000000000001 /* Build configuration list for PBXNativeTarget "NoBattery" */;
+			buildPhases = (
+				E00000000000000000000001 /* Sources */,
+				E00000000000000000000003 /* Frameworks */,
+				E00000000000000000000002 /* Resources */,
+				E00000000000000000000004 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D00000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = NoBattery;
+			productName = NoBattery;
+			productReference = F00000000000000000000028 /* NoBattery.app */;
+			productType = "com.apple.product-type.application";
+		};
+		T00000000000000000000002 /* NoBatteryWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L00000000000000000000002 /* Build configuration list for PBXNativeTarget "NoBatteryWidgets" */;
+			buildPhases = (
+				E00000000000000000000011 /* Sources */,
+				E00000000000000000000013 /* Frameworks */,
+				E00000000000000000000012 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NoBatteryWidgets;
+			productName = NoBatteryWidgets;
+			productReference = F00000000000000000000029 /* NoBatteryWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		T00000000000000000000003 /* NoBatteryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L00000000000000000000003 /* Build configuration list for PBXNativeTarget "NoBatteryTests" */;
+			buildPhases = (
+				E00000000000000000000021 /* Sources */,
+				E00000000000000000000023 /* Frameworks */,
+				E00000000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D00000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = NoBatteryTests;
+			productName = NoBatteryTests;
+			productReference = F00000000000000000000030 /* NoBatteryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					T00000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					T00000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					T00000000000000000000003 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = T00000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = L00000000000000000000004 /* Build configuration list for PBXProject "NoBattery" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G00000000000000000000001;
+			productRefGroup = G00000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T00000000000000000000001 /* NoBattery */,
+				T00000000000000000000002 /* NoBatteryWidgets */,
+				T00000000000000000000003 /* NoBatteryTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E00000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000013 /* Assets.xcassets in Resources */,
+				B00000000000000000000014 /* siren.wav in Resources */,
+				B00000000000000000000015 /* two-tone.wav in Resources */,
+				B00000000000000000000016 /* klaxon.wav in Resources */,
+				B00000000000000000000017 /* whoop.wav in Resources */,
+				B00000000000000000000018 /* pulse.wav in Resources */,
+				B00000000000000000000019 /* horn.wav in Resources */,
+				B00000000000000000000030 /* beacon.wav in Resources */,
+				B00000000000000000000031 /* sweep.wav in Resources */,
+				B00000000000000000000043 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000038 /* Assets.xcassets in Resources */,
+				B00000000000000000000044 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000042 /* trigger-cases.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E00000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000001 /* TriggerEngine.swift in Sources */,
+				B00000000000000000000002 /* Sounds.swift in Sources */,
+				B00000000000000000000003 /* AppConfig.swift in Sources */,
+				B00000000000000000000004 /* BatteryReader.swift in Sources */,
+				B00000000000000000000005 /* Intents.swift in Sources */,
+				B00000000000000000000006 /* NoBatteryApp.swift in Sources */,
+				B00000000000000000000007 /* AppModel.swift in Sources */,
+				B00000000000000000000008 /* SettingsView.swift in Sources */,
+				B00000000000000000000009 /* AlertView.swift in Sources */,
+				B00000000000000000000010 /* AlarmPlayer.swift in Sources */,
+				B00000000000000000000011 /* OnboardingView.swift in Sources */,
+				B00000000000000000000012 /* AppIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000032 /* TriggerEngine.swift in Sources */,
+				B00000000000000000000033 /* Sounds.swift in Sources */,
+				B00000000000000000000034 /* AppConfig.swift in Sources */,
+				B00000000000000000000035 /* BatteryReader.swift in Sources */,
+				B00000000000000000000036 /* Intents.swift in Sources */,
+				B00000000000000000000037 /* NoBatteryWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000040 /* TriggerEngine.swift in Sources */,
+				B00000000000000000000041 /* TriggerEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D00000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T00000000000000000000002 /* NoBatteryWidgets */;
+			targetProxy = I00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		D00000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T00000000000000000000001 /* NoBattery */;
+			targetProxy = I00000000000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C00000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C00000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NoBattery/NoBattery.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NoBattery;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NoBattery/NoBattery.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NoBattery;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NoBattery;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2026 Ayush Dangwal";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NoBattery;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2026 Ayush Dangwal";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C00000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoBattery.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NoBattery";
+			};
+			name = Debug;
+		};
+		C00000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nobattery.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoBattery.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NoBattery";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L00000000000000000000001 /* Build configuration list for PBXNativeTarget "NoBattery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000001 /* Debug */,
+				C00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L00000000000000000000002 /* Build configuration list for PBXNativeTarget "NoBatteryWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000003 /* Debug */,
+				C00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L00000000000000000000003 /* Build configuration list for PBXNativeTarget "NoBatteryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000005 /* Debug */,
+				C00000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L00000000000000000000004 /* Build configuration list for PBXProject "NoBattery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000007 /* Debug */,
+				C00000000000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P00000000000000000000001 /* Project object */;
+}

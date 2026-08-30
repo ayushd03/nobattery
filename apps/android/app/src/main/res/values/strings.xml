@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">NoBattery</string>
+    <string name="channel_status">Battery status</string>
+    <string name="channel_alert">Low battery alert</string>
+    <string name="status_starting">Will alert at %1$d%%</string>
+    <string name="percent_fmt">%1$d%%</string>
+    <string name="percent_unknown">—</string>
+    <string name="threshold_pct">%1$d%%</string>
+    <string name="threshold">Alert when below</string>
+    <string name="sound">Sound</string>
+    <string name="alarm_sound">Alarm</string>
+    <string name="flash">Flash the screen</string>
+    <string name="stop_after">Stop after</string>
+    <string name="ignore_charging">Ignore when charging</string>
+    <string name="start_at_boot">Start at boot</string>
+    <string name="pause">Pause alerts</string>
+    <string name="resume">Resume</string>
+    <string name="test">Test alert</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="battery_opt">Allow background alerts</string>
+    <string name="qs_hint">Add Quick Settings tile</string>
+    <string name="alert_title">Plug in</string>
+    <string name="alert_text">Charge dropped to %1$d%%</string>
+    <string name="alert_dismiss">Tap to dismiss</string>
+    <string name="alert_plug_in">Plug in</string>
+    <string name="paused_hint">You will not be warned when charge drops.</string>
+    <string name="section_when">When</string>
+    <string name="section_how">How it warns you</string>
+    <string name="section_session">Right now</string>
+    <string name="section_device">On this phone</string>
+    <string name="privacy_note">NoBattery waits on OS battery broadcasts. It does not poll or use the network. Monitoring holds no wake lock; an active alert may keep the screen on until you dismiss it.</string>
+    <string name="hysteresis">Recover above (hysteresis)</string>
+    <string name="hysteresis_pct">+%1$d%%</string>
+    <string name="charge_level">Charge level</string>
+    <string name="alert_percent">Battery percent</string>
+    <string name="tile_paused">Paused</string>
+</resources>

@@ -1,0 +1,52 @@
+[package]
+name = "nobattery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Event-driven low battery alarm for macOS, Windows, and Linux"
+readme = "../../README.md"
+publish = false
+keywords = ["battery", "tray", "desktop", "alert", "power"]
+categories = ["gui", "os"]
+
+[dependencies]
+dirs = "6"
+nobattery-core = { path = "../../crates/core" }
+raw-window-handle = "0.6"
+softbuffer = "0.4"
+toml = "0.8"
+tray-icon = "0.21"
+winit = "0.30"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+core-foundation-sys = "0.8"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = [
+    "NSButton",
+    "NSMenu",
+    "NSMenuItem",
+    "NSSound",
+    "NSStatusBarButton",
+    "NSStatusItem",
+    "NSView",
+] }
+objc2-foundation = { version = "0.3", features = ["NSString", "NSData"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Power",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures-lite = "2"
+gtk = "0.18"
+pollster = "0.4"
+zbus = { version = "5", default-features = false, features = ["async-io"] }

@@ -1,0 +1,44 @@
+name: Bug report
+description: Something is broken on desktop, Android, or iPhone
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - Android
+        - iPhone
+        - Shared / trigger engine
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set threshold to 20%
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Git commit, tag, or “built from main”
+  - type: textarea
+    id: extras
+    attributes:
+      label: Extra context
+      description: OS version, OEM (Android), logs. Do not paste secrets.
