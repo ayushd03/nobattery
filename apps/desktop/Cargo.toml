@@ -48,5 +48,5 @@ windows = { version = "0.61", features = [
 [target.'cfg(target_os = "linux")'.dependencies]
 futures-lite = "2"
 gtk = "0.18"
-pollster = "0.4"
+pollster = "1.0"
 zbus = { version = "5", default-features = false, features = ["async-io"] }
