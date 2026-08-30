@@ -45,7 +45,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - name: Assemble and unit test
         working-directory: apps/android
         run: ./gradlew assembleDebug testDebugUnitTest --no-daemon
