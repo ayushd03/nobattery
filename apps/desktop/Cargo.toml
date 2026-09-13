@@ -14,7 +14,7 @@ keywords = ["battery", "tray", "desktop", "alert", "power"]
 categories = ["gui", "os"]
 
 [dependencies]
-dirs = "6"
+dirs = "7"
 nobattery-core = { path = "../../crates/core" }
 raw-window-handle = "0.6"
 softbuffer = "0.4"
