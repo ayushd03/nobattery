@@ -1,174 +1,177 @@
+<div align="center">
+
 # NoBattery
 
+**A low-battery alarm you can't miss.**<br>
+When your battery drops below your limit, NoBattery flashes the screen and sounds a looping siren.<br>
+macOS · Windows · Linux · Android · iPhone
+
 [![CI](https://github.com/ayushd03/nobattery/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushd03/nobattery/actions/workflows/ci.yml)
+[![Android](https://github.com/ayushd03/nobattery/actions/workflows/android.yml/badge.svg)](https://github.com/ayushd03/nobattery/actions/workflows/android.yml)
+[![iOS](https://github.com/ayushd03/nobattery/actions/workflows/ios.yml/badge.svg)](https://github.com/ayushd03/nobattery/actions/workflows/ios.yml)
+[![Release](https://img.shields.io/github/v/release/ayushd03/nobattery?include_prereleases)](https://github.com/ayushd03/nobattery/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/rust-1.82%2B-orange.svg)](https://www.rust-lang.org/)
+[![Stars](https://img.shields.io/github/stars/ayushd03/nobattery?style=flat)](https://github.com/ayushd03/nobattery/stargazers)
 
-**Event-driven low battery alarm** for macOS, Windows, Linux, Android, and iPhone.
+</div>
 
-When charge drops below the limit you set, NoBattery flashes the screen and plays a looping siren. It does **not** poll the battery on the happy path. It sleeps until the OS reports a power change. Alerts are **edge-triggered**: crossing 20% fires once and latches; sitting at 18% does not keep re-firing.
+The stock low-battery banner is easy to miss with headphones on, Focus turned on, or your eyes on another screen. Then the laptop dies mid-call. NoBattery makes the warning impossible to ignore, and costs nothing while it waits: it sleeps until the OS reports a power change.
 
-> Native apps only. No Electron, no Tauri, no background polling loop, no analytics, no network.
+## Install
 
-## Why another battery alarm?
+**macOS and Linux**
 
-Stock low-battery banners are easy to miss with headphones on, a dim display, or Focus / Do Not Disturb. Most third-party “battery monitor” apps poll every few seconds, keep a process warm, and still whisper.
+```sh
+curl -fsSL https://raw.githubusercontent.com/ayushd03/nobattery/main/install.sh | sh
+```
 
-NoBattery is the opposite:
+This puts a single binary (under 2 MB) in `~/.local/bin` and starts it in the menu bar or tray. Turn on **Start at login** from its menu. Running the script again updates in place.
 
-- **Loud on purpose** — full-screen flash plus a looping synthesized alarm (siren, klaxon, two-tone, and more)
-- **Event-driven** — IOKit / `WM_POWERBROADCAST` / UPower / `ACTION_BATTERY_CHANGED` / `UIDevice` notifications
-- **Edge-triggered** — hysteresis so a bouncing 19% ↔ 21% pack does not spam you
-- **Local** — settings stay on the device; there is no account and no telemetry
+**Windows:** download `nobattery-windows-x86_64.exe` from [Releases](https://github.com/ayushd03/nobattery/releases/latest) and run it. The binary is not code-signed yet, so SmartScreen may ask first: choose **More info → Run anyway**.
+
+**Android:** install `nobattery-android.apk` from [Releases](https://github.com/ayushd03/nobattery/releases/latest), then add the NoBattery tile from the notification shade.
+
+**iPhone:** build it with Xcode; see [Build from source](#build-from-source).
+
+Then pick **Test alert** from the menu to see and hear what you'll get.
+
+## Why NoBattery
+
+| | |
+| --- | --- |
+| **Loud on purpose** | A full-screen flash and a looping alarm (siren, klaxon, two-tone and five more) instead of a banner that Focus can hide. |
+| **Free while it waits** | No polling loop. It listens to the OS's own power events: IOKit, `WM_POWERBROADCAST`, UPower, `ACTION_BATTERY_CHANGED`, `UIDevice`. |
+| **Fires once** | Crossing 20% alerts once and latches. A pack that bounces between 19% and 21% does not nag you. |
+| **Private** | No network access, no account, no analytics. Settings stay on the device. |
+| **Small and native** | One small binary on desktop and a native app on each phone. No Electron, no WebView, no bundled runtime. |
+
+## How it works
+
+```mermaid
+flowchart LR
+  OS[OS power event] --> Engine[Trigger engine]
+  Engine -->|Crossed below the limit| Alert[Flash + looping alarm]
+  Engine -->|Recovered or charging| Stop[Stop the alert]
+  Engine -->|Still below, already alerted| Quiet[Stay quiet]
+```
+
+1. When charge **crosses** your limit, or the app starts already at or below it, NoBattery alerts once and **latches**.
+2. Further drops while latched stay quiet.
+3. The latch clears when charge climbs back to the limit plus the hysteresis (20% + 3% = 23% by default), when you plug in with **Ignore when charging** on, or when the battery disappears.
+4. Pausing stops the alert. Resuming checks again, so a pack that is still low alerts again.
+
+The rules live in `crates/core` and are ported to Kotlin and Swift. All three run the same cases from [`testdata/trigger-cases.json`](testdata/trigger-cases.json), so every platform behaves the same.
 
 ## Platforms
 
 | Path | What | Battery source |
 | --- | --- | --- |
-| `apps/desktop` | Rust tray / menu-bar app | macOS IOKit, Windows `GUID_BATTERY_PERCENTAGE_REMAINING`, Linux UPower D-Bus |
-| `apps/android` | Kotlin app + Quick Settings tile | `ACTION_BATTERY_CHANGED` (no wake lock while monitoring) |
-| `apps/ios` | SwiftUI app + widgets + Shortcuts | Foreground `UIDevice` events; background via a Shortcuts Personal Automation |
-| `crates/core` | Shared trigger, config schema, alarm-tone renderer | — |
-| `testdata/trigger-cases.json` | Golden hysteresis cases every platform must pass | — |
+| `apps/desktop` | Rust menu bar / tray app | macOS IOKit, Windows `GUID_BATTERY_PERCENTAGE_REMAINING`, Linux UPower over D-Bus |
+| `apps/android` | Kotlin app and Quick Settings tile | `ACTION_BATTERY_CHANGED`, with no wake lock while monitoring |
+| `apps/ios` | SwiftUI app, widgets and Shortcuts | `UIDevice` events in the foreground; a Shortcuts automation in the background |
+| `crates/core` | Shared trigger engine, config schema and alarm-tone synthesizer | — |
 
-```mermaid
-flowchart LR
-  OS[OS power event] --> Engine[Trigger engine]
-  Engine -->|CrossedBelow| Alert[Flash + looping alarm]
-  Engine -->|Recovered or charging| Stop[Stop alert]
-  Engine -->|Still below, already latched| Quiet[Stay quiet]
+**Desktop menu:** live status, alert limit (5–30%), sound on/off and alarm picker, flash on/off, alert duration, pause, test, dismiss, start at login, open config.
+
+**iPhone limits:** iOS does not let an app watch the battery while it is suspended, and NoBattery does not use tricks such as silent audio to stay awake. In the background it relies on a Shortcuts Personal Automation: *When battery level falls below N%, run **Start NoBattery Alert***, with **Ask Before Running** turned off. The app walks you through this on first launch.
+
+## Configure
+
+The desktop app writes its config on first launch:
+
+| OS | Path |
+| --- | --- |
+| macOS | `~/Library/Application Support/NoBattery/config.toml` |
+| Windows | `%APPDATA%\NoBattery\config.toml` |
+| Linux | `$XDG_CONFIG_HOME/nobattery/config.toml` |
+
+```toml
+threshold_percent = 20      # alert at or below this
+hysteresis_percent = 3      # re-arm once charge is back above threshold + this
+ignore_when_charging = true
+flash = true
+flash_duration_secs = 30    # 0 = until dismissed
+flash_hz = 2
+sound = true
+sound_name = "siren"        # siren, two-tone, klaxon, whoop, pulse, horn, beacon, sweep
+sound_repeat_secs = 1
 ```
 
-## Install
+If the file has invalid TOML, NoBattery starts with defaults and leaves your file alone. Android and iPhone expose the same settings in their settings screens; `flash_hz` and `sound_repeat_secs` are desktop-only.
 
-This is **0.1.0** — build from source. GitHub Releases with desktop binaries are the next step.
+## Build from source
 
-### Desktop (macOS, Windows, Linux)
+### Desktop
 
-You need a recent [stable Rust](https://rustup.rs/) (MSRV **1.82**).
+You need [Rust](https://rustup.rs/) 1.87 or newer.
 
-```bash
+```sh
 git clone https://github.com/ayushd03/nobattery.git
 cd nobattery
 cargo build --release -p nobattery
 ./target/release/nobattery
 ```
 
-On Windows the binary is `target\release\nobattery.exe`. A menu bar / system tray icon appears. Use **Test alert** to confirm the overlay.
+On Windows the binary is `target\release\nobattery.exe`.
 
-Linux also needs GTK 3 and D-Bus development packages:
+Linux needs the GTK 3 headers to build, and an AppIndicator library to show the tray icon:
 
-```bash
+```sh
 # Debian / Ubuntu
-sudo apt-get install libgtk-3-dev libdbus-1-dev pkg-config
+sudo apt-get install libgtk-3-dev libayatana-appindicator3-1
+# Fedora
+sudo dnf install gtk3-devel libayatana-appindicator-gtk3
+# Arch
+sudo pacman -S gtk3 libayatana-appindicator
 ```
 
-Fedora: `gtk3-devel dbus-devel pkgconf-pkg-config`. Arch: `gtk3 dbus pkgconf`.
+GNOME also needs the AppIndicator extension to show tray icons.
 
-Run without draining a real pack:
+To try the alert without draining your battery:
 
-```bash
-cargo run -p nobattery --release -- --fake-battery 12
+```sh
+cargo run -p nobattery -- --fake-battery 12
 ```
 
 ### Android
 
-JDK 17 and an Android SDK (compile/target 35). Open `apps/android` in Android Studio, or:
+You need JDK 17 and the Android SDK (API 35). Open `apps/android` in Android Studio, or run:
 
-```bash
+```sh
 cd apps/android
 ./gradlew assembleDebug
 ```
 
-Install the APK, then **add the NoBattery tile** from the notification shade. Some OEMs kill idle foreground services — **Allow background alerts** in settings opens the system battery-optimization screen so you can exempt the app.
-
-Play Store listing (when published) needs a `specialUse` foreground-service declaration. Sideload and F-Droid builds do not.
+Some manufacturers stop background services aggressively. **Allow background alerts** in the app's settings opens the system battery-optimization screen so you can exempt NoBattery.
 
 ### iPhone
 
-Open `apps/ios/NoBattery.xcodeproj` in Xcode 16+, pick your team, run on a device or Simulator.
+Open `apps/ios/NoBattery.xcodeproj` in Xcode 16 or newer, choose your team, and run it on your phone.
 
-iOS will not let a third-party app subscribe to battery changes while suspended. NoBattery does **not** run a background daemon and does **not** use a silent audio session to stay alive.
-
-- **Foreground:** `UIDevice` battery notifications (same edge-triggered engine as desktop)
-- **Background:** a Shortcuts Personal Automation — *When battery level falls below N%, run **Start NoBattery Alert***. Turn off **Ask Before Running**. First launch walks through that setup.
-- **Widgets / Control Center:** share settings through App Group `group.com.nobattery.app`. A paid Apple Developer team can provision that group. A free personal team cannot; widgets then use their own defaults. Change the bundle IDs if `com.nobattery.app` is already taken on your account.
-
-## Config
-
-Desktop writes this on first launch:
-
-- macOS: `~/Library/Application Support/NoBattery/config.toml`
-- Windows: `%APPDATA%\NoBattery\config.toml`
-- Linux: `$XDG_CONFIG_HOME/nobattery/config.toml`
-
-```toml
-threshold_percent = 20
-hysteresis_percent = 3
-ignore_when_charging = true
-flash = true
-flash_duration_secs = 30
-flash_hz = 2
-sound = true
-sound_name = "siren"
-sound_repeat_secs = 1
-```
-
-`flash_duration_secs = 0` keeps flashing until you dismiss. Alarms are synthesized in `crates/core` (siren, two-tone, klaxon, whoop, pulse, horn, beacon, sweep). Clicking a sound in the tray previews it and keeps the menu open. `sound_repeat_secs` is how often extra hits are stacked (minimum 1s). Invalid TOML is left on disk; NoBattery starts with defaults and does not overwrite a broken file.
-
-Android and iPhone expose threshold, hysteresis, ignore-when-charging, sound, alarm, flash, duration, and pause in the settings UI. `flash_hz` and `sound_repeat_secs` keep the shared defaults unless you change them in desktop `config.toml`.
-
-Rebuild alarm WAVs after changing tones:
-
-```bash
-cargo run -p nobattery-core --bin render-tones
-```
-
-Mobile apps copy those WAVs at build time. Desktop synthesizes them on the fly.
-
-## Desktop tray
-
-- Live status (percent / charging / no battery)
-- Threshold presets: 5, 10, 15, 20, 25, 30
-- Sound on/off, alarm sound picker, pause (session-only), test, dismiss
-- Start at login
-- Open config
-
-## How triggering works
-
-Shared policy in `crates/core`, ported to Kotlin and Swift. All three run `testdata/trigger-cases.json`.
-
-1. Charge **crosses** `threshold_percent` (or starts already at or below it) → one `CrossedBelow` alert, then **latch**.
-2. Further drops while latched stay quiet.
-3. Charge climbs to `threshold + hysteresis` (default 23%), or you plug in with **Ignore when charging**, or the battery disappears → `Recovered`, latch clears.
-4. Pause stops the overlay/sound. Resume re-checks the current snapshot so a pack that is still low will alert again.
+Widgets and the Control Center pause share settings through the App Group `group.com.nobattery.app`. A paid Apple Developer team can provision it; with a free personal team the widgets fall back to their own defaults. If `com.nobattery.app` is taken on your account, change the bundle IDs.
 
 ## FAQ
 
-**Does NoBattery drain the battery?**
-No more than a sleeping event listener. Desktop falls back to a 60s poll only if native power notifications fail. Android holds no monitoring wake lock. iPhone cannot watch the pack in the background; Shortcuts is the OS’s own watcher.
+**Does it drain the battery?**
+No more than a sleeping event listener. The desktop app polls every 60 seconds only if native power events are unavailable. Android holds no wake lock while monitoring. On iPhone, Shortcuts does the watching.
 
-**Will it work with Focus / Do Not Disturb?**
-The desktop overlay is a full-screen window, not a notification. Android uses a full-screen intent plus an alarm-channel notification; some OEMs still restrict that. iPhone alerts when the app is in the foreground or when the Shortcuts automation launches it.
+**Does it get through Focus / Do Not Disturb?**
+On desktop, yes: the alert is a full-screen window, not a notification. Android uses a full-screen intent on an alarm channel, which some manufacturers still restrict. iPhone alerts while the app is open or when the Shortcuts automation opens it.
 
-**Is this a replacement for CoconutBattery / Battery Monitor / AccuBattery?**
-Those are health/stats tools. NoBattery is only a **low battery alarm** — flash and sound at a threshold you choose.
+**Is this a battery health tool like coconutBattery or AccuBattery?**
+No. Those show health and statistics. NoBattery does one thing: it alarms at the limit you choose.
 
 **Does it phone home?**
-No. No `INTERNET` permission on Android. No analytics SDKs. Config stays in a local TOML file or platform prefs.
+No. The Android app does not even request the `INTERNET` permission, and there are no analytics SDKs anywhere.
 
-**Can I change the alarm sound?**
-Yes. Eight synthesized alarms ship in `assets/alarms`. Pick one in the tray, Android settings, or iPhone settings.
+**Can I use my own alarm sound?**
+Not yet. Eight synthesized alarms ship in [`assets/alarms`](assets/alarms); the synthesizer is in [`crates/core/src/tone.rs`](crates/core/src/tone.rs).
 
-## Development
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and pull requests are welcome.
+Bug reports, platform fixes and new alarm sounds are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
-```bash
-cargo fmt --all
-cargo clippy --all-targets -- -D warnings
-cargo test
-```
+If NoBattery saved your laptop from dying mid-meeting, a ⭐ helps other people find it.
 
 ## License
 

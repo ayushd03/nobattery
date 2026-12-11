@@ -1,0 +1,33 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths: &paths ["apps/ios/**", "assets/alarms/**", "testdata/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pick iPhone simulator
+        id: sim
+        run: |
+          NAME=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          names = [d["name"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if "iPhone" in d["name"]]
+          print(names[0] if names else sys.exit("no available iPhone simulator"))')
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      # `test` builds the app first, so there is no separate build step.
+      - name: Build and test
+        run: |
+          xcodebuild -project apps/ios/NoBattery.xcodeproj -scheme NoBattery \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            CODE_SIGNING_ALLOWED=NO test

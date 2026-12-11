@@ -5,8 +5,14 @@ members = ["crates/core", "apps/desktop"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.87"
 license = "MIT"
 authors = ["Ayush Dangwal <ayushd03@gmail.com>"]
 repository = "https://github.com/ayushd03/nobattery"
-homepage = "https://github.com/ayushd03/nobattery"
+
+# Size over speed: the app sleeps on OS power events, so a smaller binary wins.
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true

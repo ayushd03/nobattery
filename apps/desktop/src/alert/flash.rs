@@ -10,6 +10,7 @@ use winit::window::{Window, WindowAttributes, WindowId, WindowLevel};
 
 /// Soft grey fill. Window-level opacity makes this a translucent veil.
 const FILL: u32 = 0x00C4C4C4;
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 const WINDOW_ALPHA: f64 = 0.42;
 
 struct Overlay {
@@ -83,7 +84,7 @@ fn create_overlay(
     position: PhysicalPosition<i32>,
     size: PhysicalSize<u32>,
 ) -> Option<Overlay> {
-    let mut attrs = WindowAttributes::default()
+    let attrs = WindowAttributes::default()
         .with_title("NoBattery")
         .with_decorations(false)
         .with_resizable(false)
@@ -95,15 +96,15 @@ fn create_overlay(
         .with_active(false);
 
     #[cfg(target_os = "macos")]
-    {
+    let attrs = {
         use winit::platform::macos::WindowAttributesExtMacOS;
-        attrs = attrs.with_has_shadow(false).with_accepts_first_mouse(true);
-    }
+        attrs.with_has_shadow(false).with_accepts_first_mouse(true)
+    };
     #[cfg(target_os = "windows")]
-    {
+    let attrs = {
         use winit::platform::windows::WindowAttributesExtWindows;
-        attrs = attrs.with_skip_taskbar(true);
-    }
+        attrs.with_skip_taskbar(true)
+    };
 
     let window = Arc::new(event_loop.create_window(attrs).ok()?);
     apply_translucency(&window);

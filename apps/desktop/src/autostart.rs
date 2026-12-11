@@ -2,6 +2,7 @@ use std::fs;
 use std::io;
 use std::path::PathBuf;
 
+#[cfg(target_os = "macos")]
 const LABEL: &str = "com.nobattery.app";
 
 pub fn is_enabled() -> bool {

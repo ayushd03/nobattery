@@ -4,6 +4,7 @@ use std::time::Duration;
 
 use futures_lite::StreamExt;
 use zbus::fdo::PropertiesProxy;
+use zbus::names::InterfaceName;
 use zbus::Connection;
 
 use super::{BatterySnapshot, SnapshotFn, Subscription};
@@ -78,10 +79,11 @@ async fn read_upower() -> zbus::Result<BatterySnapshot> {
 }
 
 async fn snapshot_from_proxy(props: &PropertiesProxy<'_>) -> zbus::Result<BatterySnapshot> {
-    let percentage: f64 = props.get(DEVICE_IFACE, "Percentage").await?.try_into()?;
-    let state: u32 = props.get(DEVICE_IFACE, "State").await?.try_into()?;
-    let is_present: bool = props.get(DEVICE_IFACE, "IsPresent").await?.try_into()?;
-    let kind: u32 = props.get(DEVICE_IFACE, "Type").await?.try_into()?;
+    let iface = InterfaceName::from_static_str_unchecked(DEVICE_IFACE);
+    let percentage: f64 = props.get(iface.clone(), "Percentage").await?.try_into()?;
+    let state: u32 = props.get(iface.clone(), "State").await?.try_into()?;
+    let is_present: bool = props.get(iface.clone(), "IsPresent").await?.try_into()?;
+    let kind: u32 = props.get(iface, "Type").await?.try_into()?;
 
     let present = is_present && (kind == TYPE_BATTERY || kind == TYPE_UPS);
     let is_charging =

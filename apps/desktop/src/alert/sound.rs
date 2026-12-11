@@ -176,7 +176,12 @@ mod linux {
 
     pub fn play_wav(wav: &[u8], looping: bool) {
         stop_loop();
-        let path = std::env::temp_dir().join("nobattery-alarm.wav");
+        // Per-user folder: a fixed name in shared /tmp could be a symlink planted by another user.
+        let Some(dir) = dirs::runtime_dir().or_else(dirs::cache_dir) else {
+            return;
+        };
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("nobattery-alarm.wav");
         if std::fs::write(&path, wav).is_err() {
             return;
         }
