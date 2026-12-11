@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Event-driven low battery alarm for macOS, Windows, and Linux"
 readme = "../../README.md"
 publish = false

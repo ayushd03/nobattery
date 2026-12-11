@@ -92,21 +92,11 @@ impl Config {
     }
 
     pub fn sanitize(&mut self) {
-        if self.threshold_percent == 0 {
-            self.threshold_percent = 1;
-        }
-        if self.threshold_percent > 100 {
-            self.threshold_percent = 100;
-        }
+        self.threshold_percent = self.threshold_percent.clamp(1, 100);
         if self.hysteresis_percent > 50 {
             self.hysteresis_percent = 50;
         }
-        if self.flash_hz == 0 {
-            self.flash_hz = 1;
-        }
-        if self.flash_hz > 10 {
-            self.flash_hz = 10;
-        }
+        self.flash_hz = self.flash_hz.clamp(1, 10);
         if self.sound_repeat_secs > 30 {
             self.sound_repeat_secs = 30;
         }

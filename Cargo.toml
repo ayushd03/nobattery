@@ -9,7 +9,6 @@ rust-version = "1.87"
 license = "MIT"
 authors = ["Ayush Dangwal <ayushd03@gmail.com>"]
 repository = "https://github.com/ayushd03/nobattery"
-homepage = "https://github.com/ayushd03/nobattery"
 
 # Size over speed: the app sleeps on OS power events, so a smaller binary wins.
 [profile.release]
