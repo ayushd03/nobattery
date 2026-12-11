@@ -5,6 +5,9 @@ plugins {
 
 val repoRoot = rootDir.parentFile.parentFile
 
+// Release signing comes from CI secrets (see .github/workflows/release.yml).
+val keystorePath: String? = System.getenv("ANDROID_KEYSTORE_PATH")
+
 android {
     namespace = "com.nobattery.app"
     compileSdk = 35
@@ -18,8 +21,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -49,7 +64,7 @@ val alarmsDir = repoRoot.resolve("assets/alarms")
 
 val copyAlarms = tasks.register<Copy>("copyAlarms") {
     from(alarmsDir)
-    into(layout.buildDirectory.dir("generated/res/raw"))
+    into(layout.buildDirectory.dir("generated/alarms/res/raw"))
     rename { it.replace("-", "_") }
     doFirst {
         alarmIds.forEach { id ->
@@ -61,7 +76,8 @@ val copyAlarms = tasks.register<Copy>("copyAlarms") {
     }
 }
 
-android.sourceSets.getByName("main").res.srcDir(layout.buildDirectory.dir("generated/res"))
+// Own folder: AGP writes its own outputs under build/generated/res.
+android.sourceSets.getByName("main").res.srcDir(layout.buildDirectory.dir("generated/alarms/res"))
 
 tasks.named("preBuild").configure { dependsOn(copyAlarms) }
 tasks.matching { it.name.startsWith("compile") && it.name.contains("UnitTest") }.configureEach {

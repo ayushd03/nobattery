@@ -3,17 +3,19 @@
 use std::cell::RefCell;
 use std::sync::OnceLock;
 
-use windows::core::{w, BOOL, PCWSTR};
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::core::w;
+use windows::Win32::Foundation::{HANDLE, HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Power::{
-    GetSystemPowerStatus, RegisterPowerSettingNotification, DEVICE_NOTIFY_WINDOW_HANDLE,
-    SYSTEM_POWER_STATUS,
+    GetSystemPowerStatus, RegisterPowerSettingNotification, SYSTEM_POWER_STATUS,
+};
+use windows::Win32::System::SystemServices::{
+    GUID_ACDC_POWER_SOURCE, GUID_BATTERY_PERCENTAGE_REMAINING,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetMessageW, PostQuitMessage,
-    RegisterClassW, TranslateMessage, CS_HREDRAW, CS_VREDRAW, HWND_MESSAGE, MSG, WINDOW_EX_STYLE,
-    WINDOW_STYLE, WM_DESTROY, WM_POWERBROADCAST, WNDCLASSW,
+    RegisterClassW, TranslateMessage, CS_HREDRAW, CS_VREDRAW, DEVICE_NOTIFY_WINDOW_HANDLE,
+    HWND_MESSAGE, MSG, WINDOW_EX_STYLE, WINDOW_STYLE, WM_DESTROY, WM_POWERBROADCAST, WNDCLASSW,
 };
 
 use super::{BatterySnapshot, SnapshotFn, Subscription};
@@ -25,7 +27,7 @@ thread_local! {
     static SINK: RefCell<Option<SnapshotFn>> = const { RefCell::new(None) };
 }
 
-static CLASS_REGISTERED: OnceLock<BOOL> = OnceLock::new();
+static CLASS_REGISTERED: OnceLock<u16> = OnceLock::new();
 
 pub fn subscribe(on_change: SnapshotFn) -> Result<Subscription, String> {
     if let Some(snap) = read_snapshot() {
@@ -102,15 +104,15 @@ fn message_loop(on_change: SnapshotFn) -> Result<(), String> {
         .map_err(|err| err.to_string())?;
 
         let _notify = RegisterPowerSettingNotification(
-            hwnd,
-            &windows::Win32::System::Power::GUID_BATTERY_PERCENTAGE_REMAINING,
+            HANDLE(hwnd.0),
+            &GUID_BATTERY_PERCENTAGE_REMAINING,
             DEVICE_NOTIFY_WINDOW_HANDLE,
         )
         .map_err(|err| err.to_string())?;
 
         let _ac = RegisterPowerSettingNotification(
-            hwnd,
-            &windows::Win32::System::Power::GUID_ACDC_POWER_SOURCE,
+            HANDLE(hwnd.0),
+            &GUID_ACDC_POWER_SOURCE,
             DEVICE_NOTIFY_WINDOW_HANDLE,
         );
 

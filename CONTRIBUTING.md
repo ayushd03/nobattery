@@ -4,7 +4,7 @@ Thanks for looking at NoBattery. Small, focused changes are easiest to review.
 
 ## Setup
 
-You need a recent stable Rust toolchain (`rustup`). MSRV is **1.82**.
+You need a stable Rust toolchain (`rustup`), version 1.87 or newer. CI checks that version.
 
 ```bash
 git clone https://github.com/ayushd03/nobattery.git
@@ -13,17 +13,17 @@ cargo test
 cargo build --release -p nobattery
 ```
 
-On Linux, install GTK 3 and D-Bus headers first:
+On Linux, install the GTK 3 headers first (the tray icon also needs an AppIndicator library at runtime):
 
 ```bash
 # Debian / Ubuntu
-sudo apt-get install libgtk-3-dev libdbus-1-dev pkg-config
+sudo apt-get install libgtk-3-dev libayatana-appindicator3-1
 ```
 
 Run the desktop app from the repo with `--fake-battery` so you can exercise alerts without draining a pack:
 
 ```bash
-cargo run -p nobattery --release -- --fake-battery 12
+cargo run -p nobattery -- --fake-battery 12
 ```
 
 Android (JDK 17 + Android SDK):
@@ -59,7 +59,24 @@ If you change trigger or hysteresis behavior, run the Android unit test and iOS 
 cargo run -p nobattery-core --bin render-tones
 ```
 
-CI runs desktop checks on macOS, Linux, and Windows, plus Android `assembleDebug` / unit tests and an iOS Simulator build+test.
+CI runs the desktop checks on macOS, Linux, and Windows on every change, plus an MSRV check. The Android and iOS workflows run only when their app, `testdata/`, or `assets/alarms/` change.
+
+## Releasing
+
+1. Update `CHANGELOG.md` and the version in `Cargo.toml`, `apps/android/app/build.gradle.kts`, and the iOS project.
+2. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+3. The Release workflow builds the desktop binaries (a universal macOS binary, Linux x86_64, Windows x86_64), adds `SHA256SUMS`, and opens a **draft** release. Check it, then publish.
+
+The APK is attached only when these repository secrets exist, because Android will not install an unsigned APK:
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `base64 < release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Key alias |
+| `ANDROID_KEY_PASSWORD` | Key password |
+
+Create the keystore once with `keytool -genkeypair -v -keystore release.jks -keyalg RSA -keysize 4096 -validity 10000 -alias nobattery` and keep it safe: every future update must be signed with the same key.
 
 ## Scope
 

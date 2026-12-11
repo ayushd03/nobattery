@@ -111,15 +111,12 @@ impl Tray {
         menu.append(&PredefinedMenuItem::separator())?;
         menu.append(&MenuItem::with_id("quit", "Quit", true, None))?;
 
-        let mut builder = TrayIconBuilder::new()
+        let builder = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
             .with_tooltip("NoBattery")
             .with_icon(icon::tray_icon());
-
         #[cfg(target_os = "macos")]
-        {
-            builder = builder.with_icon_as_template(true);
-        }
+        let builder = builder.with_icon_as_template(true);
 
         let tray = builder.build()?;
         Ok(Self {

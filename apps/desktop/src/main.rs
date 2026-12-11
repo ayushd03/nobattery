@@ -1,3 +1,6 @@
+// Release builds on Windows: no console window behind the tray app.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod alert;
 mod app;
 mod autostart;

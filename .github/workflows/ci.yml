@@ -3,7 +3,14 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: &ignore ["**.md", "apps/android/**", "apps/ios/**", ".github/ISSUE_TEMPLATE/**"]
   pull_request:
+    paths-ignore: *ignore
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
@@ -17,70 +24,28 @@ jobs:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libdbus-1-dev pkg-config
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev
       - name: Format
+        if: runner.os == 'Linux'
         run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
       - name: Test
-        run: cargo test
-      - name: Release build
-        run: cargo build --release -p nobattery
+        run: cargo test --locked
 
-  android:
-    name: android
+  msrv:
+    name: msrv (1.87)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: android-actions/setup-android@v3
-      - name: Assemble and unit test
-        working-directory: apps/android
-        run: ./gradlew assembleDebug testDebugUnitTest --no-daemon
-
-  ios:
-    name: ios
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build
-        run: |
-          xcodebuild -project apps/ios/NoBattery.xcodeproj -scheme NoBattery \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build
-      - name: Pick iPhone simulator
-        id: sim
-        run: |
-          NAME=$(python3 - <<'PY'
-          import json, subprocess
-          data = json.loads(
-              subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"])
-          )
-          names = []
-          for devices in data.get("devices", {}).values():
-              for device in devices:
-                  if device.get("isAvailable") and "iPhone" in device.get("name", ""):
-                      names.append(device["name"])
-          if not names:
-              raise SystemExit("no available iPhone simulator")
-          print(names[0])
-          PY
-          )
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
-      - name: Test
-        run: |
-          xcodebuild -project apps/ios/NoBattery.xcodeproj -scheme NoBattery \
-            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
-            CODE_SIGNING_ALLOWED=NO test
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.87
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev
+      - run: cargo check --locked --all-targets
