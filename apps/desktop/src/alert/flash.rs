@@ -10,6 +10,7 @@ use winit::window::{Window, WindowAttributes, WindowId, WindowLevel};
 
 /// Soft grey fill. Window-level opacity makes this a translucent veil.
 const FILL: u32 = 0x00C4C4C4;
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 const WINDOW_ALPHA: f64 = 0.42;
 
 struct Overlay {
